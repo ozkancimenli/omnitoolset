@@ -20,6 +20,7 @@ export default async function ToolPage({ params }) {
   const { slug } = await params; const t = toolBySlug(slug); if (!t) notFound();
   const related = TOOLS.filter((x) => x.category === t.category && x.slug !== t.slug).concat(TOOLS.filter((x) => x.category !== t.category)).slice(0, 4);
   const extra = TOOL_CONTENT[t.slug];
+  const lower = t.name.split(' ').map((w) => (/^[A-Z0-9]{2,}/.test(w) ? w : w.toLowerCase())).join(' ');
   const guides = POSTS.filter((p) => p.tools?.includes(t.slug)).slice(0, 3);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: `${SITE.url}/tools/${t.slug}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', description: t.description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
@@ -36,10 +37,10 @@ export default async function ToolPage({ params }) {
       <ToolRenderer slug={t.slug} />
       <Ad />
       <section className="prose">
-        <h2>How to use the {t.name.toLowerCase()}</h2>
+        <h2>How to use the {lower}</h2>
         <ol className="steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         {extra && <>
-          <h2>About the {t.name.toLowerCase()}</h2>
+          <h2>About the {lower}</h2>
           {extra.about.map((para) => <p key={para}>{para}</p>)}
           <h2>Tips</h2>
           <ul>{extra.tips.map((tip) => <li key={tip}>{tip}</li>)}</ul>
