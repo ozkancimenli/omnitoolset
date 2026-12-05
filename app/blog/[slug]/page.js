@@ -35,7 +35,7 @@ export default async function Post({ params }) {
       ))}
       {tools.length > 0 && <>
         <h2>Try it free</h2>
-        <div className="grid">{tools.map((t) => <Link key={t.slug} href={`/tools/${t.slug}`} className="card"><h3>{t.name}</h3><p>{t.description.split('. ')[0]}.</p></Link>)}</div>
+        <div className="grid">{tools.map((t) => <Link key={t.slug} href={`/tools/${t.slug}`} className="card"><h3>{t.name}</h3><p>{t.description.split('. ')[0].replace(/[.!?]+$/, '')}.</p></Link>)}</div>
       </>}
     </article>
   );

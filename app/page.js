@@ -16,7 +16,7 @@ export default function Home() {
           return (
             <section key={key}>
               <h2>{label}</h2>
-              <div className="grid">{list.map((t) => <Link key={t.slug} href={`/tools/${t.slug}`} className="card"><h3>{t.name}</h3><p>{t.description.split('. ')[0]}.</p></Link>)}</div>
+              <div className="grid">{list.map((t) => <Link key={t.slug} href={`/tools/${t.slug}`} className="card"><h3>{t.name}</h3><p>{t.description.split('. ')[0].replace(/[.!?]+$/, '')}.</p></Link>)}</div>
             </section>
           );
         })}
